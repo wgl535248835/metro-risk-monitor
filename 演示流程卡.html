@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>演示流程卡</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #1b2733; background: #fff;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { width: 210mm; height: 297mm; padding: 9mm 10mm 7mm; display: flex; flex-direction: column; }
+
+  header { display: flex; align-items: center; gap: 9px; border-bottom: 2.2pt solid #0e2237; padding-bottom: 4mm; }
+  .logo {
+    width: 13mm; height: 13mm; border-radius: 3mm; background: #0e2237; color: #fff;
+    font-size: 11pt; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  h1 { font-size: 15pt; letter-spacing: .3px; color: #0e2237; }
+  .sub { font-size: 8.4pt; color: #5a6b7a; margin-top: 1.6mm; }
+  .url { margin-left: auto; text-align: right; font-size: 8pt; color: #5a6b7a; }
+  .url .line { display: block; width: 58mm; height: 5.2mm; border-bottom: .7pt solid #9fb4c4; margin-top: 1mm; margin-left: auto; }
+
+  .pre { margin-top: 4mm; background: #f2f7fa; border-left: 3pt solid #0aa2b8; padding: 3mm 4mm; }
+  .pre h2 { font-size: 9.6pt; color: #0e2237; margin-bottom: 1.6mm; }
+  .pre ul { display: flex; flex-wrap: wrap; gap: 1.5mm 7mm; list-style: none; font-size: 8.6pt; color: #29414f; }
+  .pre li::before { content: "☐ "; color: #0aa2b8; font-weight: 700; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 4mm; }
+  thead th {
+    background: #0e2237; color: #fff; font-size: 8.4pt; font-weight: 600;
+    padding: 2.2mm 2mm; text-align: left; letter-spacing: .5px;
+  }
+  thead th:nth-child(1) { width: 7%; text-align: center; }
+  thead th:nth-child(2) { width: 34%; }
+  thead th:nth-child(3) { width: 49%; }
+  thead th:nth-child(4) { width: 10%; text-align: right; }
+  tbody td { font-size: 8.5pt; padding: 2.1mm 2mm; border-bottom: .5pt solid #d7e2ea; vertical-align: top; line-height: 1.45; }
+  tbody td:nth-child(1) { text-align: center; font-weight: 700; color: #0aa2b8; }
+  tbody td:nth-child(4) { text-align: right; color: #7a8a96; font-size: 8pt; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: #fafcfd; }
+  .say { color: #0e2237; }
+  .act { color: #29414f; }
+  .act b { color: #0b7f8f; }
+
+  .bottom { display: flex; gap: 4mm; margin-top: 4.5mm; flex: 1; }
+  .box { flex: 1; border: .6pt solid #cddbe5; border-radius: 2mm; padding: 3mm 3.5mm; }
+  .box h3 { font-size: 9pt; color: #0e2237; padding-bottom: 1.5mm; margin-bottom: 1.8mm; border-bottom: .5pt dashed #d7e2ea; }
+  .box dl { font-size: 8.2pt; line-height: 1.5; }
+  .box dl dt { font-weight: 700; color: #0b7f8f; margin-top: 1.4mm; }
+  .box dl dt:first-child { margin-top: 0; }
+  .box dl dd { color: #3d5260; }
+  .warn dt { color: #b9681a; }
+
+  footer {
+    margin-top: 3.5mm; padding-top: 2.5mm; border-top: .5pt solid #d7e2ea;
+    display: flex; justify-content: space-between; font-size: 7.6pt; color: #8494a0;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="logo">M5</div>
+    <div>
+      <h1>地铁 5 号线 运营风险监测预警平台</h1>
+      <div class="sub">面试演示流程卡 · 5 分钟走完一条闭环 · 公网只读、登录才能改</div>
+    </div>
+    <div class="url">今天的公网地址（起隧道后手写在这）<span class="line"></span></div>
+  </header>
+
+  <section class="pre">
+    <h2>演示前 60 秒自查</h2>
+    <ul>
+      <li>本机服务在跑（页面能打开、KPI 不是 0）</li>
+      <li>公网地址能打开（发给对方试一次）</li>
+      <li>账号密码在手（管理员账号.txt）</li>
+      <li>电源设成不睡眠、命令行窗口别关</li>
+    </ul>
+  </section>
+
+  <table>
+    <thead>
+      <tr><th>#</th><th>怎么点</th><th>说这句（照着说，别背）</th><th>用时</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td class="act">打开首页。<br>先指顶栏「只读浏览」和橙色提示条，再指 KPI 和线路态势条。</td>
+        <td class="say">"这个网址谁都能看，但只能看——要改数据得管理员登录。<br>四个数：今日告警、未结案、超期、平均处置时长（现在 11 / 5 / 1 / 8.1 小时）；下面每根柱子是一个站，颜色是它当前未结案的最高等级。"</td>
+        <td>30s</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td class="act"><b>先退出登录</b>（若已登录），再点「＋ 上报事件」→ 弹登录框。</td>
+        <td class="say">"看，没登录它不让改。这一层是服务端拦的，不是把按钮藏起来——绕过页面直接打接口，一样 401。"</td>
+        <td>15s</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td class="act">输入账号密码 → 登录。顶栏变成账号名。</td>
+        <td class="say">"密码是加盐存的，不存明文；会话 8 小时过期；同一 IP 连错 5 次锁 5 分钟。登录成功、失败都记日志。"</td>
+        <td>15s</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td class="act">再点「＋ 上报事件」：<br>车站 <b>中医大·省医院</b>／监测点 <b>客流</b>／实测 <b>6.8</b>／上报人 <b>王鑫</b>／岗位 <b>站务员</b>／描述写"站台客流密集、乘客滞留，已报车控室，建议限流"→ 提交。</td>
+        <td class="say">"站务员发现异常 → 报车控室 → 车控室在系统里登记成一条事件。编号 RB 开头、带'人工'标签，这条是我刚点出来的，不是提前写死的。"</td>
+        <td>60s</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td class="act">点列表第一条「查看」，讲阈值对比。</td>
+        <td class="say">"预警 3.5、报警 5.0、实测 6.8，超了报警值，所以自动判三级；待派发阶段能改能撤，一旦派了单就不许改——否则时限和统计口径就失真。"</td>
+        <td>40s</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td class="act">详情底部「派单」→ 责任部门选 <b>车站值班室</b> → 回工单页「提交处置」填结果 →「复核结案」。</td>
+        <td class="say">"三级 2 小时、二级 8 小时、一级 24 小时；状态机只允许 待派发→处置中→待复核→已结案 正向走，跳级接口直接拒。"</td>
+        <td>60s</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td class="act">切「操作日志」页。</td>
+        <td class="say">"刚才每一步都在这：登录、新增、派单、提交处置、复核结案。操作人取的是登录身份，页面上改不了，想冒名都冒不了。"</td>
+        <td>30s</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td class="act">切「统计分析」→ 指超期率、各级别处置时长 → 回告警中心点「导出 CSV」。</td>
+        <td class="say">"等级越高处置越快，这是规则带来的，不是人自觉；这张台账就是值班室每天要报的表，带 BOM，Excel 双击不乱码。"</td>
+        <td>30s</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td class="act">右上「设置」→ 趋势图改 <b>30 天</b> → 回总览。</td>
+        <td class="say">"展示口径可以调，阈值和时限是灰的、只读——今天把预警从 3.5 改成 4.0，明天翻旧记录一半等级都对不上。"</td>
+        <td>20s</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="bottom">
+    <div class="box">
+      <h3>被追问时的三句快答</h3>
+      <dl>
+        <dt>为什么告警、工单分两张表？</dt>
+        <dd>告警是"事实"，工单是"处置行为"。误报可以不派单，也可能重复派单，合成一张表统计就废了。</dd>
+        <dt>AI 到底用在哪？</dt>
+        <dd>我定需求和验收标准，AI 负责产出。它出过 12 个错，工单撞号、越级定级这些是我写的断言抓出来的，人眼抓不到。</dd>
+        <dt>权限怎么做的？</dt>
+        <dd>读公开、写要登录；PBKDF2 加盐、HttpOnly 会话、8 小时过期、连错锁定；后端每个写接口都再校验一次。</dd>
+      </dl>
+    </div>
+    <div class="box warn">
+      <h3>现场出事怎么办</h3>
+      <dl>
+        <dt>打开是 502 Bad gateway</dt>
+        <dd>隧道还在、本机服务停了 → 重新双击 启动.bat（或 python app.py），网址不用换。</dd>
+        <dt>「今日告警」是 0</dt>
+        <dd>数据过期了 → 停服务、python db.py 重建（会清空手工新增记录和日志）。</dd>
+        <dt>登录报"失败次数过多"</dt>
+        <dd>同 IP 连错 5 次锁 5 分钟，等一会儿再试，别连续点。</dd>
+        <dt>忘了密码 / 想换密码</dt>
+        <dd>初始密码看 管理员账号.txt；登录后点账号名 →「修改密码」。</dd>
+      </dl>
+    </div>
+  </div>
+
+  <footer>
+    <span>个人模拟项目：站点为成都地铁 5 号线真实站点，数据由程序生成 · AI 辅助开发</span>
+    <span>9 张表 · 25 个接口 · 42 条自检用例</span>
+  </footer>
+
+</div>
+</body>
+</html>
