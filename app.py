@@ -32,9 +32,16 @@ import db
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 RES_DIR = BASE_DIR
-if getattr(sys, "frozen", False):          # 打包成 exe 后：数据放 exe 同目录，静态资源在临时解压目录
-    BASE_DIR = os.path.dirname(sys.executable)
+if getattr(sys, "frozen", False):
+    # 打包后：静态资源在运行时解压目录，数据不能写进程序包
     RES_DIR = getattr(sys, "_MEIPASS", BASE_DIR)
+    if sys.platform == "darwin":
+        # macOS：App 包只读且可能被系统隔离，数据库放用户目录，卸载重装不丢
+        BASE_DIR = os.path.join(os.path.expanduser("~"), "Library",
+                                "Application Support", "MetroRisk")
+    else:
+        # Windows：绿色版，数据放在 exe 旁边（换电脑拷走整个文件夹即可）
+        BASE_DIR = os.path.dirname(sys.executable)
 STATIC_DIR = os.path.join(RES_DIR, "static")
 DB_PATH = os.path.join(BASE_DIR, "data", "metro.db")
 db.DATA_DIR = os.path.join(BASE_DIR, "data")
